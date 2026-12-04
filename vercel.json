@@ -17,6 +17,16 @@
   ],
   "redirects": [
     {
+      "source": "/sudaderas",
+      "destination": "/sudaderas-es.html",
+      "permanent": false
+    },
+    {
+      "source": "/encargo",
+      "destination": "/sudaderas-es.html",
+      "permanent": false
+    },
+    {
       "source": "/test",
       "destination": "/test-es.html",
       "permanent": false

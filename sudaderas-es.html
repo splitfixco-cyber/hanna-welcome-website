@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encarga tu sudadera — Hanna's Universe</title>
+    <meta name="description" content="Encarga tu sudadera de Hanna's Universe: elige personaje (Hanna, Dogui, Sagu, Michiko o el Huevito), color y talla.">
+    <link rel="icon" href="assets/sello.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="sudaderas.css">
+    <meta property="og:title" content="Encarga tu sudadera de Hanna's Universe">
+    <meta property="og:description" content="Elige personaje, color y talla. Te confirmamos tu encargo por WhatsApp.">
+    <meta property="og:image" content="https://www.hannasuniverse.com/assets/sudaderas/dogui-marfil.jpg">
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script src="/meta-pixel.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="page-hero" aria-label="Sudaderas">
+        <header class="site-header">
+          <a class="brand" href="index-es.html"><img class="brand-seal" src="assets/sello.png" alt="" width="44" height="44">El Universo de Hanna</a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="books-es.html">Libros</a>
+            <a href="ebooks-es.html">E-books</a>
+            <a href="hey/">Revista Hey!</a>
+            <a href="test-es.html">Test gratis</a>
+            <a href="videos-es.html">Videos</a>
+            <a href="characters-es.html">Personajes</a>
+            <a href="about-es.html">Autora</a>
+            <a href="about-es.html#charlas">Charlas</a>
+            <a href="ambassador-es.html">Embajadores</a>
+            <a href="contact-es.html">Contacto</a>
+          </nav>
+          <div class="lang-switch" aria-label="Idioma">
+            <a href="index.html" lang="en" title="View in English">EN</a>
+            <span class="lang-active">ES</span>
+            <a href="index-pt.html" lang="pt" title="Ver em português">PT</a>
+          </div>
+        </header>
+
+        <div class="page-hero-copy">
+          <p class="eyebrow">Hecha por encargo</p>
+          <h1>Encarga tu sudadera</h1>
+          <p>Cualquier personaje en cualquier color. Elige el tuyo y tu talla, y te escribimos por WhatsApp para confirmar tu encargo y la entrega.</p>
+        </div>
+      </section>
+
+      <section class="section sud">
+        <div class="section-inner sud-inner">
+          <div class="sud-vista">
+            <img id="sud-img" src="assets/sudaderas/hanna-gris.jpg" alt="Diseño de Hanna en sudadera gris" width="600" height="760">
+            <p id="sud-resumen">Hanna · Gris</p>
+          </div>
+
+          <form id="sud-form" class="sud-form" action="/api/encargo" method="post" novalidate>
+            <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" class="newsletter-trampa">
+
+            <fieldset>
+              <legend><span>1</span> Personaje</legend>
+              <div class="sud-opciones" id="sud-personajes">
+                <label><input type="radio" name="personaje" value="hanna" checked><span>Hanna</span></label>
+                <label><input type="radio" name="personaje" value="dogui"><span>Dogui</span></label>
+                <label><input type="radio" name="personaje" value="sagu"><span>Sagu</span></label>
+                <label><input type="radio" name="personaje" value="michiko"><span>Michiko</span></label>
+                <label><input type="radio" name="personaje" value="huevito"><span>Huevito</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>2</span> Color de la sudadera</legend>
+              <div class="sud-colores">
+                <label><input type="radio" name="color" value="gris" checked><i style="background:#8a9499"></i><span>Gris</span></label>
+                <label><input type="radio" name="color" value="marfil"><i style="background:#f1ece0"></i><span>Marfil</span></label>
+                <label><input type="radio" name="color" value="azul-oscuro"><i style="background:#252a3a"></i><span>Azul oscuro</span></label>
+                <label><input type="radio" name="color" value="rosa"><i style="background:#e9867a"></i><span>Rosa</span></label>
+                <label><input type="radio" name="color" value="vino"><i style="background:#6e2a33"></i><span>Vino</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>3</span> Talla (adulto) y cantidad</legend>
+              <div class="sud-fila">
+                <label class="sud-campo">Talla
+                  <select name="talla" required>
+                    <option value="">Elige la talla</option>
+                    <option value="CH">CH (chica)</option>
+                    <option value="M">M (mediana)</option>
+                    <option value="G">G (grande)</option>
+                    <option value="XG">XG (extra grande)</option>
+                  </select>
+                </label>
+                <label class="sud-campo sud-chico">Cantidad
+                  <input type="number" name="cantidad" min="1" max="20" value="1" required>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>4</span> Tus datos</legend>
+              <label class="sud-campo">Nombre<input type="text" name="nombre" autocomplete="name" maxlength="80" required></label>
+              <label class="sud-campo">WhatsApp<input type="tel" name="telefono" autocomplete="tel" maxlength="30" placeholder="Ej. 444 123 4567" required></label>
+              <label class="sud-campo">Correo electrónico<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+              <label class="sud-check"><input type="checkbox" name="promos" value="si"><span>Quiero recibir las promociones de Hanna's Universe</span></label>
+              <label class="sud-campo">Algo más que quieras decirnos (opcional)<textarea name="notas" rows="3" maxlength="500"></textarea></label>
+            </fieldset>
+
+            <div class="sud-pago">
+              <p class="sud-pago-t">Aparta tu sudadera con el 50 %</p>
+              <p>Haz un depósito o una transferencia del 50 % del total a:</p>
+              <dl>
+                <dt>Banco</dt><dd>HSBC</dd>
+                <dt>Cuenta</dt><dd>4070482641</dd>
+                <dt>CLABE</dt><dd>021700040704826418</dd>
+              </dl>
+              <p>Envía tu comprobante por WhatsApp al <a href="https://wa.me/13306235225" target="_blank" rel="noopener">+1 (330) 623-5225</a>. El otro 50 % se paga al recibir tu sudadera.</p>
+              <p class="sud-nota">Importante: si cancelas tu pedido, el dinero del anticipo no se devuelve.</p>
+            </div>
+
+            <button class="button sud-enviar" type="submit">Enviar mi encargo</button>
+            <p class="sud-msg" id="sud-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+            <section class="section sud-galeria">
+        <div class="section-inner">
+          <p class="eyebrow">Fotos reales</p>
+          <h2>Así se ven en persona</h2>
+          <div class="sud-fotos">
+            <figure><img src="assets/sudaderas/fotos/dogui-gris.jpg" alt="Sudadera gris con Dogui" loading="lazy" width="760" height="900"><figcaption>Dogui · Gris</figcaption></figure>
+            <figure><img src="assets/sudaderas/fotos/michiko-azul-oscuro.jpg" alt="Sudadera azul oscuro con Michiko" loading="lazy" width="760" height="900"><figcaption>Michiko · Azul oscuro</figcaption></figure>
+            <figure><img src="assets/sudaderas/fotos/hanna-rosa.jpg" alt="Sudadera rosa con Hanna" loading="lazy" width="760" height="900"><figcaption>Hanna · Rosa</figcaption></figure>
+            <figure><img src="assets/sudaderas/fotos/dogui-vino.jpg" alt="Sudadera vino con Dogui" loading="lazy" width="760" height="900"><figcaption>Dogui · Vino</figcaption></figure>
+            <figure><img src="assets/sudaderas/fotos/sagu-marfil.jpg" alt="Sudadera marfil con Sagu" loading="lazy" width="760" height="900"><figcaption>Sagu · Marfil</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <p class="brand"><img class="brand-seal" src="assets/sello.png" alt="" width="44" height="44">El Universo de Hanna</p>
+            <p>
+              Un mundo creativo y centrado en la fe donde los niños crecen a
+              través del aprendizaje, las emociones y la fortaleza espiritual.
+            </p>
+            <form class="newsletter" action="/api/subscribe" method="post" data-lang="es" data-origen="pie">
+              <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" class="newsletter-trampa">
+              <input type="email" name="email" placeholder="Tu correo" aria-label="Correo electrónico" required>
+              <button class="button" type="submit">Suscribirse</button>
+            </form>
+          </div>
+          <nav class="footer-links" aria-label="Pie de página">
+            <p class="footer-heading">Explora</p>
+            <a href="books-es.html">Colección de Hanna</a>
+            <a href="books-es.html#english">Libros en inglés</a>
+            <a href="books-es.html#spanish">Libros en español</a>
+            <a href="books-es.html#portuguese">Libros en portugués</a>
+            <a href="ebooks-es.html">E-books</a>
+            <a href="hey/">Revista Hey!</a>
+            <a href="test-es.html">Test gratis</a>
+            <a href="videos-es.html">Videos</a>
+            <a href="characters-es.html">Conoce a los personajes</a>
+            <a href="about-es.html">Sobre la autora</a>
+            <a href="about-es.html#charlas">Charlas y talleres</a>
+            <a href="ambassador-es.html">Programa de embajadores</a>
+            <a href="contact-es.html">Contacto</a>
+          </nav>
+          <div class="footer-social">
+            <p class="footer-heading">Síguenos</p>
+            <a href="https://www.youtube.com/@Hannasuniverse1" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.instagram.com/hannasuniverse1/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@hannasuniverse1" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61564731688310" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.pinterest.com/HannasUniverse/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.etsy.com/shop/HannasUniverse" target="_blank" rel="noopener">Etsy</a>
+            <a href="https://www.linkedin.com/in/rosalina-rangel-0690b3353/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://hannasuniverse.com/policies/privacy-policy" target="_blank" rel="noopener">Política de privacidad</a>
+          </div>
+        </div>
+        <p class="footer-copy">© 2026 Hanna's Universe</p>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+    <script src="sudaderas.js"></script>
+  </body>
+</html>
