@@ -47,7 +47,7 @@
 .sud-ok h2 { margin: 0 0 10px; }
 .sud-ok p { margin: 6px 0; }
 .sud-galeria h2 { color: #14264a; margin: 4px 0 22px; }
-.sud-fotos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.sud-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; }
 .sud-fotos figure { margin: 0; text-align: center; }
 .sud-fotos img { width: 100%; height: auto; border-radius: 16px; display: block; }
 .sud-fotos figcaption { margin-top: 8px; font-weight: 600; color: #14264a; font-size: .95rem; }
