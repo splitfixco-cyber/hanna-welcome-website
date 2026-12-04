@@ -3,6 +3,12 @@
 .sud-vista { position: sticky; top: 20px; text-align: center; }
 .sud-vista img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 34px rgba(20, 38, 74, .18); display: block; }
 .sud-vista p { margin-top: 14px; font-weight: 700; color: #14264a; letter-spacing: .02em; }
+.sud-precio { margin-top: 6px !important; font-size: 1.6rem; color: #14264a; }
+.sud-precio s { color: #8a93a8; font-weight: 500; font-size: 1.15rem; margin-right: 6px; }
+.sud-precio b { color: #b3261e; }
+.sud-precio small { font-size: .85rem; color: #5b6478; font-weight: 600; }
+.sud-cuenta { font-size: 1.05rem; }
+.sud-cuenta b { color: #14264a; }
 .sud-form fieldset { border: 0; margin: 0 0 26px; padding: 0; }
 .sud-form legend { font-weight: 700; color: #14264a; font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
 .sud-form legend span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #d9a534; color: #14264a; font-size: .95rem; }

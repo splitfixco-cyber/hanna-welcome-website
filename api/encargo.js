@@ -10,6 +10,8 @@ import { json } from '../lib/ebooks.js';
 const PERSONAJES = { hanna: 'Hanna', dogui: 'Dogui', sagu: 'Sagu', michiko: 'Michiko', huevito: 'Huevito (Tiny Egg)' };
 const COLORES = { gris: 'Gris', marfil: 'Marfil', 'azul-oscuro': 'Azul oscuro', rosa: 'Rosa', vino: 'Vino' };
 const TALLAS = ['CH', 'M', 'G', 'XG'];   // tallas de adulto
+const PRECIO = 800;   // MXN por sudadera (antes $1,000)
+const pesos = (n) => '$' + n.toLocaleString('en-US') + ' MXN';
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 const limpio = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,7 +58,7 @@ export async function POST(request) {
   }
 
   const wa = telefono.replace(/\D/g, '');
-  const filas = [['Personaje', personaje], ['Color', color], ['Talla', `${talla} (adulto)`], ['Cantidad', String(cantidad)],
+  const filas = [['Personaje', personaje], ['Color', color], ['Talla', `${talla} (adulto)`], ['Cantidad', String(cantidad)], ['Total', pesos(cantidad * PRECIO)], ['Anticipo 50 %', pesos(cantidad * PRECIO / 2)],
     ['Nombre', nombre], ['WhatsApp', telefono], ['Correo', email], ['Promociones', promos ? 'Sí quiere recibirlas' : 'No'], ['Notas', notas || '—']];
   const aviso = {
     subject: `Nuevo encargo de sudadera: ${personaje} · ${color} · ${talla} (${id})`,
@@ -72,9 +74,9 @@ export async function POST(request) {
       await transport().sendMail({
         from: process.env.MAIL_FROM, replyTo: process.env.MAIL_REPLY_TO || undefined, to: email,
         subject: '¡Recibimos tu encargo! · Hanna\'s Universe',
-        text: `Hola, ${nombre}:\n\nRecibimos tu encargo: ${personaje} · ${color} · ${talla} · ${cantidad} pza.\nTe escribimos por WhatsApp para confirmarlo.\n\nPara apartarla, haz un depósito o una transferencia del 50 % del total a:\nHSBC · Cuenta 4070482641 · CLABE 021700040704826418\nY mándanos tu comprobante por WhatsApp al +1 (330) 623-5225 (https://wa.me/13306235225). El otro 50 % se paga al recibir tu sudadera.\n\nImportante: si cancelas tu pedido, el dinero del anticipo no se devuelve.\n\nCon cariño,\nRosalina Rangel · Hanna's Universe`,
+        text: `Hola, ${nombre}:\n\nRecibimos tu encargo: ${personaje} · ${color} · ${talla} · ${cantidad} pza.\nTe escribimos por WhatsApp para confirmarlo.\n\nTotal: ${pesos(cantidad * PRECIO)}. Para apartarla, haz un depósito o una transferencia del 50 % (${pesos(cantidad * PRECIO / 2)}) a:\nHSBC · Cuenta 4070482641 · CLABE 021700040704826418\nY mándanos tu comprobante por WhatsApp al +1 (330) 623-5225 (https://wa.me/13306235225). El otro 50 % se paga al recibir tu sudadera.\n\nImportante: si cancelas tu pedido, el dinero del anticipo no se devuelve.\n\nCon cariño,\nRosalina Rangel · Hanna's Universe`,
         html: `<p>Hola, ${esc(nombre)}:</p><p>Recibimos tu encargo: <b>${personaje} · ${color} · ${talla} · ${cantidad} pza.</b></p>
-          <p>Te escribimos por WhatsApp para confirmarlo.</p><p>Para apartarla, haz un depósito o una transferencia del <b>50 %</b> del total a:</p><p><b>HSBC</b><br>Cuenta: <b>4070482641</b><br>CLABE: <b>021700040704826418</b></p><p>Y mándanos tu comprobante por WhatsApp al <a href="https://wa.me/13306235225">+1 (330) 623-5225</a>. El otro 50 % se paga al recibir tu sudadera.</p><p style="color:#8a1f17"><b>Importante: si cancelas tu pedido, el dinero del anticipo no se devuelve.</b></p><p>Con cariño,<br>Rosalina Rangel · Hanna's Universe</p>`,
+          <p>Te escribimos por WhatsApp para confirmarlo.</p><p>Total: <b>${pesos(cantidad * PRECIO)}</b>. Para apartarla, haz un depósito o una transferencia del 50 % (<b>${pesos(cantidad * PRECIO / 2)}</b>) a:</p><p><b>HSBC</b><br>Cuenta: <b>4070482641</b><br>CLABE: <b>021700040704826418</b></p><p>Y mándanos tu comprobante por WhatsApp al <a href="https://wa.me/13306235225">+1 (330) 623-5225</a>. El otro 50 % se paga al recibir tu sudadera.</p><p style="color:#8a1f17"><b>Importante: si cancelas tu pedido, el dinero del anticipo no se devuelve.</b></p><p>Con cariño,<br>Rosalina Rangel · Hanna's Universe</p>`,
       });
     }
   } catch (err) {

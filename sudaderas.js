@@ -14,11 +14,19 @@
     img.alt = `Diseño de ${NOMBRE[p]} en sudadera ${COLOR[c].toLowerCase()}`;
     resumen.textContent = `${NOMBRE[p]} · ${COLOR[c]}`;
   }
-  form.addEventListener('change', (e) => { if (e.target.name === 'personaje' || e.target.name === 'color') vista(); });
+  const PRECIO = 800;
+  const pesos = (n) => '$' + n.toLocaleString('es-MX');
+  function cuenta() {
+    const n = Math.min(20, Math.max(1, parseInt(form.elements.cantidad.value, 10) || 1));
+    document.getElementById('sud-total').textContent = pesos(n * PRECIO);
+    document.getElementById('sud-anticipo').textContent = pesos(n * PRECIO / 2);
+  }
+  form.addEventListener('input', (e) => { if (e.target.name === 'cantidad') cuenta(); });
+  form.addEventListener('change', (e) => { if (e.target.name === 'personaje' || e.target.name === 'color') vista(); if (e.target.name === 'cantidad') cuenta(); });
   // Permite llegar con ?personaje=dogui&color=marfil
   const q = new URLSearchParams(location.search);
   ['personaje', 'color'].forEach((n) => { const r = form.querySelector(`[name="${n}"][value="${q.get(n)}"]`); if (r) r.checked = true; });
-  vista();
+  vista(); cuenta();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -36,7 +44,7 @@
       if (!r.ok || !j.ok) throw new Error(j.error || 'error');
       form.outerHTML = `<div class="sud-ok"><h2>¡Gracias, ${d.nombre.trim().split(' ')[0].replace(/[<>&"]/g, '')}! 💛</h2>
         <p>Recibimos tu encargo:</p><p><b>${NOMBRE[d.personaje]} · ${COLOR[d.color]} · talla ${d.talla.replace(/[<>&"]/g, '')} · ${Number(d.cantidad) || 1} pza.</b></p>
-        <p>Para apartarla, haz un depósito o una transferencia del <b>50 %</b> a <b>HSBC</b>, cuenta <b>4070482641</b>, CLABE <b>021700040704826418</b>, y mándanos tu comprobante por WhatsApp.</p>
+        <p>Total: <b>${pesos((Number(d.cantidad) || 1) * PRECIO)}</b>. Para apartarla, haz un depósito o una transferencia del 50 % (<b>${pesos((Number(d.cantidad) || 1) * PRECIO / 2)}</b>) a <b>HSBC</b>, cuenta <b>4070482641</b>, CLABE <b>021700040704826418</b>, y mándanos tu comprobante por WhatsApp.</p>
         <p class="sud-nota">Importante: si cancelas tu pedido, el dinero del anticipo no se devuelve.</p><br>
         <a class="sud-wa" target="_blank" rel="noopener" href="https://wa.me/13306235225?text=${encodeURIComponent(`Hola, les mando el comprobante del 50 % de mi encargo ${j.id}: ${NOMBRE[d.personaje]} · ${COLOR[d.color]} · talla ${d.talla}`)}">Enviar comprobante por WhatsApp</a></div>`;
     } catch (err) {
