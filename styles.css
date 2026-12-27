@@ -1843,3 +1843,37 @@ h2 {
 .gracias-tarjeta img { width: 110px; height: auto; border-radius: 6px; flex: none; }
 .gracias-tarjeta h3 { margin: 0 0 6px; }
 .gracias-tarjeta .colorear-bajar { margin-top: 0; }
+
+/* Menú en un solo renglón en computadora (27/12/2026): «Contact» ya no se baja */
+@media (min-width: 821px) {
+  .site-header {
+    flex-wrap: nowrap;
+    width: min(1320px, calc(100% - 40px));
+    gap: 20px;
+  }
+  .site-header .brand,
+  .site-header .lang-switch {
+    flex-shrink: 0;
+  }
+  .nav {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 0 13px;
+    font-size: 0.86rem;
+  }
+}
+/* Hasta 1365 px el menú va completo en su propio renglón, debajo del logo */
+@media (min-width: 821px) and (max-width: 1365px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 6px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 0 clamp(12px, 1.4vw, 20px);
+    font-size: 0.9rem;
+  }
+}
